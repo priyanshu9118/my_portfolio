@@ -57,7 +57,7 @@ st.sidebar.write("Python Developer | Data Analyst")
 page = st.sidebar.radio(
     "Navigate",
     ["Home", "About Me", "Skills", "Projects",
-     "Internship", "Education", "Contact"]
+     "Internship", "Education", "Certificates", "Contact"]
 )
 
 # HOME
@@ -214,3 +214,109 @@ elif page == "Contact":
 # FOOTER
 st.divider()
 st.caption("© 2026 Priyanshu Raj Tiwari | Personal Portfolio")
+
+# HOME PAGE WITH PROFILE PHOTO
+
+if page == "Home":
+
+    col1, col2 = st.columns([1, 2])
+
+    with col1:
+        st.image("profile.jpg", width=250)
+
+    with col2:
+        st.title("Priyanshu Raj Tiwari")
+        st.subheader("Python Developer | Data Analyst")
+        st.write(
+            "BCA Student at Galgotias University. "
+            "Interested in Python, Data Analysis "
+            "and Machine Learning."
+        )
+
+        st.markdown(
+            "[LinkedIn](https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/) | "
+            "[GitHub](https://github.com/priyanshu9118)"
+        )
+
+        with open("Priyanshu_CV.pdf", "rb") as file:
+            st.download_button(
+                "Download My CV",
+                file,
+                file_name="Priyanshu_CV.pdf"
+            )
+
+elif page == "Certificates":
+
+    st.title("🏆 My Certifications")
+    st.write("My professional certificates and achievements.")
+
+    certificates = [
+        {
+            "name": "Oracle Academy",
+            "course": "Database Programming with SQL",
+            "file": "certificates/oracle_database_programming_with_SQL.jpg.webp"
+        },
+        {
+            "name": "Cisco Networking Academy",
+            "course": "Network Security",
+            "file": "certificates/cisco_computer_network.jpg.webp"
+        },
+        {
+            "name": "Infosys Springboard",
+            "course": "Angular",
+            "file": "certificates/infosys_angular.jpg.webp"
+        },
+        {
+            "name": "Infosys Springboard",
+            "course": "Introduction to Business Intelligence",
+            "file": "certificates/infosys_BI.jpg.webp"
+        },
+        {
+            "name": "Code Alpha",
+            "course": "Data Analytics Virtual Internship",
+            "file": "certificates/code_alpha.jpg.webp"
+        }
+    ]
+
+    for i in range(0, len(certificates), 2):
+
+        cols = st.columns(2)
+
+        for j, col in enumerate(cols):
+
+            index = i + j
+
+            if index < len(certificates):
+
+                cert = certificates[index]
+
+                with col:
+
+                    st.subheader(cert["name"])
+                    st.write(cert["course"])
+
+                    try:
+                        with open(cert["file"], "rb") as f:
+                            certificate_data = f.read()
+
+                        st.image(
+                            certificate_data,
+                            use_container_width=True
+                        )
+
+                        st.download_button(
+                            label="📥 Download Certificate",
+                            data=certificate_data,
+                            file_name=cert["file"].split("/")[-1],
+                            mime="image/webp",
+                            key=f"cert_{index}"
+                        )
+
+                    except FileNotFoundError:
+                        st.error(
+                            "Certificate image not found. "
+                            "Check your GitHub filename."
+                        )
+
+                    st.divider()
+
