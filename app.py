@@ -254,7 +254,7 @@ elif page == "Certificates":
         {
             "name": "Oracle Academy",
             "course": "Database Programming with SQL",
-            "file": "certificates/oracle_database_programming_with_SQL.jpg.webp"
+            "file": "oracle_database_programming_with_SQL.jpg.webp"
         },
         {
             "name": "Cisco Networking Academy",
