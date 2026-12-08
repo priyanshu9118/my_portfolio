@@ -85,13 +85,13 @@ if page == "Home":
         [GitHub](https://github.com/priyanshu9118)
         """)
 
-        cv = BASE_DIR / "Priyanshu Cv pdf.pdf"
+        cv = BASE_DIR / "Priyanshu_Cv.pdf.pdf"
 
         if cv.exists():
             st.download_button(
                 "📄 Download My CV",
                 data=cv.read_bytes(),
-                file_name="Priyanshu_CV.pdf",
+                file_name="Priyanshu_CV.pdf.pdf",
                 mime="application/pdf"
             )
         else:
