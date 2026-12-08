@@ -311,3 +311,14 @@ elif page == "Contact":
 # FOOTER
 st.divider()
 st.caption("© 2026 Priyanshu Raj Tiwari | Personal Portfolio")
+cv = BASE_DIR / "Priyanshu_CV.pdf"
+
+if cv.exists():
+    st.download_button(
+        label="📄 Download My CV",
+        data=cv.read_bytes(),
+        file_name="Priyanshu_Raj_Tiwari_CV.pdf",
+        mime="application/pdf"
+    )
+else:
+    st.error("CV file not found!")
