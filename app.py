@@ -62,6 +62,7 @@ page = st.sidebar.radio(
 
 # HOME
 if page == "Home":
+    col1, col2 = st.columns([1,2])
     st.markdown("""
     <div class="hero">
         <h1>Hi, I'm Priyanshu Raj Tiwari 👋</h1>
@@ -193,58 +194,7 @@ elif page == "Education":
 
     st.subheader("10th Standard")
     st.write("UP Board | 2020–2021")
-
-# CONTACT
-elif page == "Contact":
-    st.title("9118435914")
-
-    st.write(
-        "I am interested in internships, entry-level "
-        "opportunities and learning new technologies."
-    )
-
-    st.write("📧 Email: priyanshutiwari9118@gmail.com")
-    st.write("💼 LinkedIn: https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/")
-    st.write("💻 GitHub: https://github.com/priyanshu9118")
-
-    st.markdown(
-        "[Contact Me via Email](mailto:priyanshutiwari9118@gmail.com)"
-    )
-
-# FOOTER
-st.divider()
-st.caption("© 2026 Priyanshu Raj Tiwari | Personal Portfolio")
-
-# HOME PAGE WITH PROFILE PHOTO
-
-if page == "Home":
-
-    col1, col2 = st.columns([1, 2])
-
-    with col1:
-        st.image("profile.jpg", width=250)
-
-    with col2:
-        st.title("Priyanshu Raj Tiwari")
-        st.subheader("Python Developer | Data Analyst")
-        st.write(
-            "BCA Student at Galgotias University. "
-            "Interested in Python, Data Analysis "
-            "and Machine Learning."
-        )
-
-        st.markdown(
-            "[LinkedIn](https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/) | "
-            "[GitHub](https://github.com/priyanshu9118)"
-        )
-
-        with open("Priyanshu_CV.pdf", "rb") as file:
-            st.download_button(
-                "Download My CV",
-                file,
-                file_name="Priyanshu_CV.pdf"
-            )
-
+#certificates
 elif page == "Certificates":
 
     st.title("🏆 My Certifications")
@@ -254,7 +204,7 @@ elif page == "Certificates":
         {
             "name": "Oracle Academy",
             "course": "Database Programming with SQL",
-            "file": "oracle_database_programming_with_SQL.jpg.webp"
+            "file": "certificates/oracle_database_programming_with_SQL.jpg.webp"
         },
         {
             "name": "Cisco Networking Academy",
@@ -320,3 +270,54 @@ elif page == "Certificates":
 
                     st.divider()
 
+
+# CONTACT
+elif page == "Contact":
+    st.title("9118435914")
+
+    st.write(
+        "I am interested in internships, entry-level "
+        "opportunities and learning new technologies."
+    )
+
+    st.write("📧 Email: priyanshutiwari9118@gmail.com")
+    st.write("💼 LinkedIn: https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/")
+    st.write("💻 GitHub: https://github.com/priyanshu9118")
+
+    st.markdown(
+        "[Contact Me via Email](mailto:priyanshutiwari9118@gmail.com)"
+    )
+
+# FOOTER
+st.divider()
+st.caption("© 2026 Priyanshu Raj Tiwari | Personal Portfolio")
+
+# HOME PAGE WITH PROFILE PHOTO
+
+if page == "Home":
+
+    col1, col2 = st.columns([1, 2])
+
+    with col1:
+        st.image("profile.jpg", width=250)
+
+    with col2:
+        st.title("Priyanshu Raj Tiwari")
+        st.subheader("Python Developer | Data Analyst")
+        st.write(
+            "BCA Student at Galgotias University. "
+            "Interested in Python, Data Analysis "
+            "and Machine Learning."
+        )
+
+        st.markdown(
+            "[LinkedIn](https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/) | "
+            "[GitHub](https://github.com/priyanshu9118)"
+        )
+
+        with open("Priyanshu_CV.pdf", "rb") as file:
+            st.download_button(
+                "Download My CV",
+                file,
+                file_name="Priyanshu_CV.pdf"
+            )
