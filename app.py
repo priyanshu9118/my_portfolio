@@ -110,12 +110,14 @@ if page == "Home":
             "[GitHub](https://github.com/priyanshu9118)"
         )
 
-        with open("Priyanshu_CV.pdf", "rb") as file:
-            st.download_button(
-                "Download My CV",
-                file,
-                file_name="Priyanshu_CV.pdf"
-            )
+    
+with open("Priyanshu_Cv_pdf.pdf", "rb") as file:
+    st.download_button(
+        label="📄 Download My CV",
+        data=file.read(),
+        file_name="Priyanshu_CV.pdf",
+        mime="application/pdf"
+    )
 
 # ABOUT
 elif page == "About Me":
