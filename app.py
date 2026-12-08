@@ -87,6 +87,35 @@ if page == "Home":
     c3.metric("Internship", "Code Alpha")
 
     st.info("Explore the sidebar to know more about me.")
+# HOME PAGE WITH PROFILE PHOTO
+
+if page == "Home":
+
+    col1, col2 = st.columns([1, 2])
+
+    with col1:
+        st.image("priyanshu.jpg.jpeg", width=250)
+
+    with col2:
+        st.title("Priyanshu Raj Tiwari")
+        st.subheader("Python Developer | Data Analyst")
+        st.write(
+            "BCA Student at Galgotias University. "
+            "Interested in Python, Data Analysis "
+            "and Machine Learning."
+        )
+
+        st.markdown(
+            "[LinkedIn](https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/) | "
+            "[GitHub](https://github.com/priyanshu9118)"
+        )
+
+        with open("Priyanshu_CV.pdf", "rb") as file:
+            st.download_button(
+                "Download My CV",
+                file,
+                file_name="Priyanshu_CV.pdf"
+            )
 
 # ABOUT
 elif page == "About Me":
@@ -204,27 +233,27 @@ elif page == "Certificates":
         {
             "name": "Oracle Academy",
             "course": "Database Programming with SQL",
-            "file": "certificates/oracle_database_programming_with_SQL.jpg.webp"
+            "file": "certificates/oracle_database_programming_with_SQL.jpg.webp.jpeg"
         },
         {
             "name": "Cisco Networking Academy",
             "course": "Network Security",
-            "file": "certificates/cisco_computer_network.jpg.webp"
+            "file": "certificates/cisco_computer_network.jpg.webp.jpeg"
         },
         {
             "name": "Infosys Springboard",
             "course": "Angular",
-            "file": "certificates/infosys_angular.jpg.webp"
+            "file": "certificates/infosys_angular.jpg.webp.jpeg"
         },
         {
             "name": "Infosys Springboard",
             "course": "Introduction to Business Intelligence",
-            "file": "certificates/infosys_BI.jpg.webp"
+            "file": "certificates/infosys_BI.jpg.webp.jpeg"
         },
         {
             "name": "Code Alpha",
             "course": "Data Analytics Virtual Internship",
-            "file": "certificates/code_alpha.jpg.webp"
+            "file": "certificates/code_alpha.jpg.webp.jpeg"
         }
     ]
 
@@ -292,32 +321,3 @@ elif page == "Contact":
 st.divider()
 st.caption("© 2026 Priyanshu Raj Tiwari | Personal Portfolio")
 
-# HOME PAGE WITH PROFILE PHOTO
-
-if page == "Home":
-
-    col1, col2 = st.columns([1, 2])
-
-    with col1:
-        st.image("profile.jpg", width=250)
-
-    with col2:
-        st.title("Priyanshu Raj Tiwari")
-        st.subheader("Python Developer | Data Analyst")
-        st.write(
-            "BCA Student at Galgotias University. "
-            "Interested in Python, Data Analysis "
-            "and Machine Learning."
-        )
-
-        st.markdown(
-            "[LinkedIn](https://www.linkedin.com/in/priyanshu-raj-tiwari-26083a328/) | "
-            "[GitHub](https://github.com/priyanshu9118)"
-        )
-
-        with open("Priyanshu_CV.pdf", "rb") as file:
-            st.download_button(
-                "Download My CV",
-                file,
-                file_name="Priyanshu_CV.pdf"
-            )
